@@ -1,0 +1,108 @@
+[
+  {
+    "beginRendering": {
+      "surfaceId": "confirmation-surface",
+      "root": "confirmation-card",
+      "styles": {
+        "primaryColor": "#9B8AFF",
+        "font": "Plus Jakarta Sans"
+      }
+    }
+  },
+  {
+    "surfaceUpdate": {
+      "surfaceId": "confirmation-surface",
+      "components": [
+        {
+          "id": "confirmation-card",
+          "component": {
+            "Card": {
+              "child": "confirmation-column"
+            }
+          }
+        },
+        {
+          "id": "confirmation-column",
+          "component": {
+            "Column": {
+              "alignment": "center",
+              "children": {
+                "explicitList": [
+                  "confirm-icon",
+                  "confirm-title",
+                  "divider1",
+                  "confirm-message",
+                  "confirm-details"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "confirm-icon",
+          "component": {
+            "Icon": {
+              "name": {
+                "literalString": "check"
+              }
+            }
+          }
+        },
+        {
+          "id": "confirm-title",
+          "component": {
+            "Text": {
+              "usageHint": "h2",
+              "text": {
+                "literalString": "Success!"
+              }
+            }
+          }
+        },
+        {
+          "id": "divider1",
+          "component": {
+            "Divider": {}
+          }
+        },
+        {
+          "id": "confirm-message",
+          "component": {
+            "Text": {
+              "text": {
+                "path": "message"
+              }
+            }
+          }
+        },
+        {
+          "id": "confirm-details",
+          "component": {
+            "Text": {
+              "usageHint": "caption",
+              "text": {
+                "path": "details"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "confirmation-surface",
+      "path": "/",
+      "contents": [
+        {
+          "key": "message",
+          "valueString": "Your request has been processed successfully."
+        },
+        {
+          "key": "details",
+          "valueString": "Reference: ABC-123456"
+        }
+      ]
+    }
+  }
+]

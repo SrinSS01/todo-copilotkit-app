@@ -1,0 +1,187 @@
+[
+  {
+    "beginRendering": {
+      "surfaceId": "card-surface",
+      "root": "profile-card",
+      "styles": {
+        "primaryColor": "#9B8AFF",
+        "font": "Plus Jakarta Sans"
+      }
+    }
+  },
+  {
+    "surfaceUpdate": {
+      "surfaceId": "card-surface",
+      "components": [
+        {
+          "id": "profile-card",
+          "component": {
+            "Card": {
+              "child": "card-content"
+            }
+          }
+        },
+        {
+          "id": "card-content",
+          "component": {
+            "Column": {
+              "alignment": "center",
+              "children": {
+                "explicitList": [
+                  "profile-icon",
+                  "profile-name",
+                  "profile-title",
+                  "divider1",
+                  "contact-row"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "profile-icon",
+          "component": {
+            "Icon": {
+              "name": {
+                "literalString": "accountCircle"
+              }
+            }
+          }
+        },
+        {
+          "id": "profile-name",
+          "component": {
+            "Text": {
+              "usageHint": "h2",
+              "text": {
+                "path": "name"
+              }
+            }
+          }
+        },
+        {
+          "id": "profile-title",
+          "component": {
+            "Text": {
+              "usageHint": "caption",
+              "text": {
+                "path": "title"
+              }
+            }
+          }
+        },
+        {
+          "id": "divider1",
+          "component": {
+            "Divider": {}
+          }
+        },
+        {
+          "id": "contact-row",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": [
+                  "email-row",
+                  "phone-row"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "email-row",
+          "component": {
+            "Row": {
+              "alignment": "center",
+              "children": {
+                "explicitList": [
+                  "email-icon",
+                  "email-text"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "email-icon",
+          "component": {
+            "Icon": {
+              "name": {
+                "literalString": "mail"
+              }
+            }
+          }
+        },
+        {
+          "id": "email-text",
+          "component": {
+            "Text": {
+              "text": {
+                "path": "email"
+              }
+            }
+          }
+        },
+        {
+          "id": "phone-row",
+          "component": {
+            "Row": {
+              "alignment": "center",
+              "children": {
+                "explicitList": [
+                  "phone-icon",
+                  "phone-text"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "phone-icon",
+          "component": {
+            "Icon": {
+              "name": {
+                "literalString": "phone"
+              }
+            }
+          }
+        },
+        {
+          "id": "phone-text",
+          "component": {
+            "Text": {
+              "text": {
+                "path": "phone"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "card-surface",
+      "path": "/",
+      "contents": [
+        {
+          "key": "name",
+          "valueString": "John Doe"
+        },
+        {
+          "key": "title",
+          "valueString": "Software Engineer"
+        },
+        {
+          "key": "email",
+          "valueString": "john.doe@example.com"
+        },
+        {
+          "key": "phone",
+          "valueString": "+1 (555) 123-4567"
+        }
+      ]
+    }
+  }
+]

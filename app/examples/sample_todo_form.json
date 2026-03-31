@@ -1,0 +1,236 @@
+[
+  {
+    "beginRendering": {
+      "surfaceId": "form-surface",
+      "root": "root",
+      "styles": {
+        "primaryColor": "#9B8AFF",
+        "font": "Plus Jakarta Sans"
+      }
+    }
+  },
+  {
+    "surfaceUpdate": {
+      "surfaceId": "form-surface",
+      "components": [
+        {
+          "id": "root",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": [
+                  "header",
+                  "titleField",
+                  "descriptionField",
+                  "priorityField",
+                  "dueDateField",
+                  "categoryField",
+                  "addTaskButton"
+                ]
+              },
+              "alignment": "stretch",
+              "distribution": "start"
+            }
+          }
+        },
+        {
+          "id": "header",
+          "component": {
+            "Text": {
+              "text": {
+                "literalString": "Create New Task"
+              },
+              "usageHint": "h2"
+            }
+          }
+        },
+        {
+          "id": "titleField",
+          "component": {
+            "TextField": {
+              "label": {
+                "literalString": "Title *"
+              },
+              "text": {
+                "path": "/form/title"
+              },
+              "textFieldType": "shortText"
+            }
+          }
+        },
+        {
+          "id": "descriptionField",
+          "component": {
+            "TextField": {
+              "label": {
+                "literalString": "Description"
+              },
+              "text": {
+                "path": "/form/description"
+              },
+              "textFieldType": "longText"
+            }
+          }
+        },
+        {
+          "id": "priorityField",
+          "component": {
+            "MultipleChoice": {
+              "label": {
+                "literalString": "Priority"
+              },
+              "selections": {
+                "path": "/form/priority"
+              },
+              "options": [
+                {
+                  "label": {
+                    "literalString": "Low"
+                  },
+                  "value": "Low"
+                },
+                {
+                  "label": {
+                    "literalString": "Medium"
+                  },
+                  "value": "Medium"
+                },
+                {
+                  "label": {
+                    "literalString": "High"
+                  },
+                  "value": "High"
+                }
+              ],
+              "maxAllowedSelections": 1
+            }
+          }
+        },
+        {
+          "id": "dueDateField",
+          "component": {
+            "DateTimeInput": {
+              "label": {
+                "literalString": "Due Date"
+              },
+              "value": {
+                "path": "/form/dueDate"
+              },
+              "enableDate": true,
+              "enableTime": false
+            }
+          }
+        },
+        {
+          "id": "categoryField",
+          "component": {
+            "TextField": {
+              "label": {
+                "literalString": "Category"
+              },
+              "text": {
+                "path": "/form/category"
+              },
+              "textFieldType": "shortText"
+            }
+          }
+        },
+        {
+          "id": "addTaskButton",
+          "component": {
+            "Button": {
+              "child": "addTaskButtonText",
+              "primary": true,
+              "action": {
+                "name": "addTask",
+                "context": [
+                  {
+                    "key": "title",
+                    "value": {
+                      "path": "/form/title"
+                    }
+                  },
+                  {
+                    "key": "description",
+                    "value": {
+                      "path": "/form/description"
+                    }
+                  },
+                  {
+                    "key": "priority",
+                    "value": {
+                      "path": "/form/priority"
+                    }
+                  },
+                  {
+                    "key": "dueDate",
+                    "value": {
+                      "path": "/form/dueDate"
+                    }
+                  },
+                  {
+                    "key": "category",
+                    "value": {
+                      "path": "/form/category"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "addTaskButtonText",
+          "component": {
+            "Text": {
+              "text": {
+                "literalString": "Add Task"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "form-surface",
+      "path": "/",
+      "contents": [
+        {
+          "key": "form",
+          "valueStruct": {
+            "entries": [
+              {
+                "key": "title",
+                "valueString": ""
+              },
+              {
+                "key": "description",
+                "valueString": ""
+              },
+              {
+                "key": "priority",
+                "valueList": {
+                  "entries": [
+                    {
+                      "valueString": "Medium"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "dueDate",
+                "valueString": ""
+              },
+              {
+                "key": "category",
+                "valueString": ""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "beginRendering": {
+      "surfaceId": "form-surface",
+      "root": "form-column",
+      "styles": {
+        "primaryColor": "#9B8AFF",
+        "font": "Plus Jakarta Sans"
+      }
+    }
+  },
+  {
+    "surfaceUpdate": {
+      "surfaceId": "form-surface",
+      "components": [
+        {
+          "id": "form-column",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": [
+                  "form-title",
+                  "name-field",
+                  "email-field",
+                  "message-field",
+                  "submit-button"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "form-title",
+          "component": {
+            "Text": {
+              "usageHint": "h2",
+              "text": {
+                "literalString": "Contact Us"
+              }
+            }
+          }
+        },
+        {
+          "id": "name-field",
+          "component": {
+            "TextField": {
+              "label": {
+                "literalString": "Your Name"
+              },
+              "text": {
+                "path": "name"
+              },
+              "textFieldType": "shortText"
+            }
+          }
+        },
+        {
+          "id": "email-field",
+          "component": {
+            "TextField": {
+              "label": {
+                "literalString": "Email Address"
+              },
+              "text": {
+                "path": "email"
+              },
+              "textFieldType": "shortText"
+            }
+          }
+        },
+        {
+          "id": "message-field",
+          "component": {
+            "TextField": {
+              "label": {
+                "literalString": "Message"
+              },
+              "text": {
+                "path": "message"
+              },
+              "textFieldType": "longText"
+            }
+          }
+        },
+        {
+          "id": "submit-button",
+          "component": {
+            "Button": {
+              "child": "submit-text",
+              "primary": true,
+              "action": {
+                "name": "submit_form",
+                "context": [
+                  {
+                    "key": "name",
+                    "value": {
+                      "path": "name"
+                    }
+                  },
+                  {
+                    "key": "email",
+                    "value": {
+                      "path": "email"
+                    }
+                  },
+                  {
+                    "key": "message",
+                    "value": {
+                      "path": "message"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "submit-text",
+          "component": {
+            "Text": {
+              "text": {
+                "literalString": "Send Message"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "form-surface",
+      "path": "/",
+      "contents": [
+        {
+          "key": "name",
+          "valueString": ""
+        },
+        {
+          "key": "email",
+          "valueString": ""
+        },
+        {
+          "key": "message",
+          "valueString": ""
+        }
+      ]
+    }
+  }
+]

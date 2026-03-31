@@ -1,0 +1,144 @@
+[
+  {
+    "beginRendering": {
+      "surfaceId": "list-surface",
+      "root": "list-column",
+      "styles": {
+        "primaryColor": "#9B8AFF",
+        "font": "Plus Jakarta Sans"
+      }
+    }
+  },
+  {
+    "surfaceUpdate": {
+      "surfaceId": "list-surface",
+      "components": [
+        {
+          "id": "list-column",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": [
+                  "list-title",
+                  "item-list"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "list-title",
+          "component": {
+            "Text": {
+              "usageHint": "h2",
+              "text": {
+                "literalString": "Todo List"
+              }
+            }
+          }
+        },
+        {
+          "id": "item-list",
+          "component": {
+            "List": {
+              "direction": "vertical",
+              "children": {
+                "template": {
+                  "componentId": "item-row-template",
+                  "dataBinding": "/items"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "item-row-template",
+          "component": {
+            "Row": {
+              "alignment": "center",
+              "children": {
+                "explicitList": [
+                  "item-icon",
+                  "item-text"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "item-icon",
+          "component": {
+            "Icon": {
+              "name": {
+                "path": "icon"
+              }
+            }
+          }
+        },
+        {
+          "id": "item-text",
+          "weight": 1,
+          "component": {
+            "Text": {
+              "text": {
+                "path": "text"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "list-surface",
+      "path": "/",
+      "contents": [
+        {
+          "key": "items",
+          "valueMap": [
+            {
+              "key": "item1",
+              "valueMap": [
+                {
+                  "key": "icon",
+                  "valueString": "check"
+                },
+                {
+                  "key": "text",
+                  "valueString": "First item"
+                }
+              ]
+            },
+            {
+              "key": "item2",
+              "valueMap": [
+                {
+                  "key": "icon",
+                  "valueString": "check"
+                },
+                {
+                  "key": "text",
+                  "valueString": "Second item"
+                }
+              ]
+            },
+            {
+              "key": "item3",
+              "valueMap": [
+                {
+                  "key": "icon",
+                  "valueString": "check"
+                },
+                {
+                  "key": "text",
+                  "valueString": "Third item"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
